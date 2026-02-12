@@ -1,0 +1,39 @@
+[
+    {
+        "label": "Debug Current C File (GDB, WSL)",
+        "adapter": "GDB",
+        "request": "launch",
+        "cwd": ".",
+
+        // Run whatever source file is currently active:
+        "program": "$ZED_STEM",
+
+        // Build before debugging:
+        "build": {
+            "command": "gcc",
+            "args": ["-Wall", "-g", "$ZED_FILE", "-o", "$ZED_STEM"]
+        },
+
+        // Optional: stop at main
+        "stopAtBeginningOfMainSubprogram": true
+    },
+
+    {
+        "label": "Debug Current C File (LLDB/CodeLLDB, WSL)",
+        "adapter": "CodeLLDB",
+        "request": "launch",
+        "cwd": ".",
+
+        // Run the executable compiled from the current source:
+        "program": "$ZED_STEM",
+
+        // Build before debugging:
+        "build": {
+            "command": "gcc",
+            "args": ["-Wall", "-g", "$ZED_FILE", "-o", "$ZED_STEM"]
+        },
+
+        // Optional: start without stopping at entry
+        "stopOnEntry": false
+    }
+]
